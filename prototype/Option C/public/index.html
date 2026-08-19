@@ -1,0 +1,114 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Option C - Proactive Context Support</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="side-rail" aria-label="Prototype controls">
+      <div class="brand-block">
+        <span class="eyebrow">TAB 3</span>
+        <h1>Option C</h1>
+        <p>AI phát hiện khả năng có vấn đề, learner quyết định có nhận hỗ trợ.</p>
+      </div>
+
+      <nav class="slide-switcher" aria-label="Slide selector">
+        <button class="slide-tab active" data-slide="matrix">AI-Fit Matrix</button>
+        <button class="slide-tab" data-slide="stakeholder">Stakeholder Grid</button>
+      </nav>
+
+      <section class="control-group">
+        <label class="switch-row">
+          <input id="behaviorToggle" type="checkbox" />
+          <span>Test behavior signal</span>
+        </label>
+        <label class="switch-row">
+          <input id="proactiveToggle" type="checkbox" checked />
+          <span>Proactive suggestions</span>
+        </label>
+      </section>
+
+      <section class="status-card">
+        <span class="status-dot" id="statusDot"></span>
+        <div>
+          <strong id="statusTitle">Checking AI</strong>
+          <p id="statusText">Backend status đang được kiểm tra.</p>
+        </div>
+      </section>
+
+      <section class="test-notes">
+        <h2>Test focus</h2>
+        <p>Quan sát learner có thấy chip giúp giữ flow hay bị ngắt mạch / bị theo dõi.</p>
+      </section>
+    </aside>
+
+    <section class="learning-stage">
+      <header class="top-bar">
+        <div>
+          <span class="kicker" id="slideKicker">Slide 20</span>
+          <h2 id="slideTitle">AI-Fit Matrix</h2>
+        </div>
+        <div class="top-actions">
+          <button id="resetBtn" class="ghost-btn">Reset state</button>
+          <button id="showSuggestionBtn" class="primary-btn">Show suggestion</button>
+        </div>
+      </header>
+
+      <div class="slide-frame" id="slideFrame">
+        <img id="slideImage" src="assets/ai-fit-matrix.jpg" alt="Selected course slide" />
+      </div>
+
+      <div class="suggestion-area" aria-live="polite">
+        <div class="suggestion-chip hidden" id="suggestionChip" role="dialog" aria-label="AI suggestion">
+          <div class="chip-icon">AI</div>
+          <div class="chip-copy">
+            <strong id="chipTitle">Decision framework</strong>
+            <p id="chipBody">Hai trục này có thể khó áp dụng nếu chưa có ví dụ cụ thể. Xem giải thích nhanh 30 giây?</p>
+            <div class="chip-evidence" id="chipEvidence">Content signal: thuật ngữ chưa được operationalize.</div>
+            <div class="chip-actions">
+              <button id="reviewBtn" class="primary-btn small">Review</button>
+              <button id="notNowBtn" class="ghost-btn small">Not now</button>
+              <button id="disableBtn" class="link-btn">Don't suggest again</button>
+            </div>
+          </div>
+        </div>
+        <button class="reopen hidden" id="reopenBtn" aria-label="Reopen AI suggestion">AI</button>
+      </div>
+    </section>
+
+    <aside class="ai-drawer" id="aiDrawer" aria-live="polite">
+      <div class="drawer-header">
+        <div>
+          <span class="eyebrow">AI explanation panel</span>
+          <h2 id="drawerTitle">Quick context</h2><p class="drawer-purpose">Khung này dùng để xem giải thích nhanh sau khi bạn bấm Review. Nó không tự đổi nội dung bài học và bạn có thể đóng bất cứ lúc nào.</p>
+        </div>
+        <button id="closeDrawerBtn" class="icon-btn" aria-label="Close drawer">×</button>
+      </div>
+
+      <div class="evidence-box">
+        <strong>Why am I seeing this?</strong>
+        <p id="evidenceText">Khái niệm này lần đầu xuất hiện hoặc chưa có ví dụ áp dụng.</p>
+      </div>
+
+      <div class="ai-answer" id="aiAnswer">Bấm Review để AI giải thích nhanh trong context slide.</div>
+
+      <div class="followup-row">
+        <input id="questionInput" type="text" placeholder="Hỏi thêm, ví dụ: cho tôi một ví dụ CS" />
+        <button id="askBtn" class="primary-btn">Ask</button>
+      </div>
+
+      <div class="drawer-actions">
+        <button data-mode="simpler" class="ghost-btn followup-mode">Giải thích dễ hơn</button>
+        <button data-mode="example" class="ghost-btn followup-mode">Cho ví dụ</button>
+        <button data-mode="not_issue" class="ghost-btn followup-mode">Không đúng vấn đề</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

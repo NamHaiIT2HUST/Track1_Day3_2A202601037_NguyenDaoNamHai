@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="VLearn co-diagnosis tutor micro-prototype" />
+    <title>VLearn · Co-diagnosis Tutor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#learningCanvas" aria-label="VLearn - về nội dung bài học">
+          <span class="brand-mark">V</span>
+          <span class="brand-wordmark">VLearn</span>
+        </a>
+
+        <div class="course-breadcrumb" aria-label="Ngữ cảnh khóa học">
+          <span class="breadcrumb-track">Track 1</span>
+          <span class="breadcrumb-slash" aria-hidden="true">/</span>
+          <span>Day 02 — Xác định bài toán kinh doanh cho AI</span>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="header-progress" aria-label="Tiến độ học tập">
+            <span class="header-progress-label">Progress</span>
+            <span class="header-progress-value">68%</span>
+            <span class="header-progress-track"><span></span></span>
+          </div>
+          <button class="header-icon" id="helpButton" type="button" aria-label="Trợ giúp" title="Trợ giúp">?</button>
+          <span class="avatar" aria-label="Tài khoản học viên">NT</span>
+        </div>
+      </header>
+
+      <div class="app-body">
+        <aside class="sidebar" aria-label="Điều hướng bài học">
+          <div class="sidebar-heading">
+            <span class="sidebar-eyebrow">LESSON PROGRESS</span>
+            <span class="sidebar-progress-count">8 / 12</span>
+          </div>
+          <div class="progress-summary">
+            <div class="progress-ring"><span>68</span><small>%</small></div>
+            <div>
+              <strong>Đang học</strong>
+              <span>Tiếp tục từ slide 15</span>
+            </div>
+          </div>
+          <div class="progress-line" aria-hidden="true"><span></span></div>
+
+          <div class="sidebar-section-label">LESSON SECTIONS</div>
+          <nav class="lesson-list" aria-label="Các phần trong bài học">
+            <div class="lesson-item completed"><span class="lesson-index done">✓</span><span>01 <b>AI Landscape</b></span></div>
+            <div class="lesson-item completed"><span class="lesson-index done">✓</span><span>02 <b>AI Product Lifecycle</b></span></div>
+            <div class="lesson-item active" aria-current="page"><span class="lesson-index">03</span><span>03 <b>AI Feature / Agent Anatomy</b></span></div>
+            <div class="lesson-item"><span class="lesson-index">04</span><span>04 <b>Framework chọn đúng mức AI</b></span></div>
+            <div class="lesson-item"><span class="lesson-index">05</span><span>05 <b>Problem Statement</b></span></div>
+            <div class="lesson-item"><span class="lesson-index">06</span><span>06 <b>Stakeholder &amp; Business Value</b></span></div>
+          </nav>
+
+          <div class="sidebar-footnote">
+            <span class="info-dot">i</span>
+            <span>Chọn một vùng trên slide nếu bạn muốn làm rõ.</span>
+          </div>
+        </aside>
+
+        <main class="main-content" id="learningCanvas">
+          <div class="content-header">
+            <div>
+              <div class="content-kicker">AI PRODUCT · DAY 02</div>
+              <h1>Xác định bài toán kinh doanh cho AI</h1>
+            </div>
+            <div class="content-tools">
+              <span class="page-label">SLIDE 10 / 31 <em>· PDF page 15</em></span>
+              <button class="reset-button" id="resetButton" type="button"><span aria-hidden="true">↻</span> Reset prototype</button>
+            </div>
+          </div>
+
+          <div class="learning-grid" id="learningGrid">
+            <section class="lesson-canvas" aria-label="Slide bài học">
+              <div class="canvas-toolbar">
+                <span class="view-label"><span class="view-dot"></span> Slide đang xem</span>
+                <span class="canvas-hint">Chọn vùng nội dung để làm rõ</span>
+              </div>
+
+              <div class="slide-frame" id="slideFrame">
+                <div class="slide-stage" id="slideStage">
+                  <img class="slide-image" src="assets/ai-system-slide.png" alt="Slide AI System = Model + Context + Planning + Tools, trang 15 trong tài liệu học" />
+                  <div class="overlay-layer" aria-label="Vùng tương tác trên slide">
+                    <!-- Coordinates are based on the 1134 x 638 rendered PDF page. -->
+                    <button class="hotspot" id="planningHotspot" type="button" aria-pressed="false" aria-label="Chọn vùng Planning - steps / policies">
+                      <span class="hotspot-pulse" aria-hidden="true"></span>
+                    </button>
+                    <div class="hotspot-toolbar" id="hotspotToolbar" role="status" aria-live="polite">
+                      <div class="hotspot-label"><span class="sparkle" aria-hidden="true">✦</span><span><small>Đã chọn vùng</small><strong>Planning · steps / policies</strong></span></div>
+                      <button class="toolbar-action" id="openTutorButton" type="button">Tôi chưa hiểu phần này <span aria-hidden="true">→</span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="canvas-footer">
+                <span><span class="keyboard-key">←</span><span class="keyboard-key">→</span> Điều hướng slide</span>
+                <span>VLearn · Track 1</span>
+              </div>
+            </section>
+
+            <aside class="tutor-panel" id="tutorPanel" aria-label="AI Tutor" aria-hidden="true" role="dialog" aria-modal="false">
+              <div class="tutor-shell">
+                <div class="tutor-header">
+                  <div class="tutor-identity">
+                    <span class="tutor-mark" aria-hidden="true">✦</span>
+                    <span><strong>AI Tutor</strong><small>Hỗ trợ trong bài học</small></span>
+                  </div>
+                  <button class="close-button" id="closeTutorButton" type="button" aria-label="Đóng AI Tutor">×</button>
+                </div>
+                <div class="tutor-stepper" id="tutorStepper" aria-label="Tiến trình hỗ trợ">
+                  <span class="step-bar active"></span><span class="step-bar"></span><span class="step-bar"></span>
+                  <small id="tutorProgressLabel">1 / 3</small>
+                </div>
+                <div class="tutor-content" id="tutorContent"></div>
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+
+    <aside class="testing-panel" id="testingPanel" hidden aria-label="Prototype test annotation">
+      <strong>OPTION B — CO-DIAGNOSIS TUTOR</strong>
+      <p>We expect the tester to: Báo điểm chưa hiểu → trả lời câu hỏi làm rõ → confirm/correct AI → nhận explanation → quay lại bài.</p>
+      <p><b>Watch for:</b></p>
+      <ol>
+        <li>Tester có hiểu tại sao AI hỏi không?</li>
+        <li>Diagnostic có hữu ích hay phiền?</li>
+        <li>Tester có muốn “giải thích luôn” không?</li>
+        <li>Tester có nhận ra có thể sửa AI không?</li>
+        <li>Recovery có dễ không?</li>
+        <li>Tester có giữ được learning context không?</li>
+      </ol>
+      <p><b>Do not explain:</b> Không nói cho tester rằng chúng ta đang test diagnostic step.</p>
+    </aside>
+
+    <script src="script.js"></script>
+  </body>
+</html>
